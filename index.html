@@ -3,61 +3,506 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fabji — Coming Soon | खेत से सीधा, आपके घर तक</title>
-<meta name="description" content="Fabji — farm-fresh fruits & vegetables at the right price, full weight and home delivery in Ahmedabad. Coming soon.">
-<meta property="og:title" content="Fabji — Coming Soon">
-<meta property="og:description" content="खेत से सीधा, आपके घर तक — Fresh fruits & vegetables in Ahmedabad.">
+<title>Fabji — खेत से सीधा, आपके घर तक | Fresh Fruits & Vegetables in Ahmedabad</title>
+<meta name="description" content="Fabji brings farm-fresh fruits and vegetables to homes in Ahmedabad — fair prices, full weight, and morning home delivery. Launching soon.">
+<meta property="og:title" content="Fabji — खेत से सीधा, आपके घर तक">
+<meta property="og:description" content="Farm-fresh fruits & vegetables at fair prices, full weight and home delivery in Ahmedabad. Launching soon.">
 <meta name="theme-color" content="#1e7a3c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{min-height:100vh;font-family:'Noto Sans Devanagari','Poppins',system-ui,sans-serif;color:#fff;
-    background:radial-gradient(circle at 50% 30%,#34b25a 0%,#1e7a3c 50%,#0f4a24 100%);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;overflow-x:hidden}
-  .veg{position:fixed;font-size:56px;opacity:.9;animation:float 6s ease-in-out infinite;pointer-events:none}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}}
-  .badge{display:inline-block;background:#f28c28;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;letter-spacing:4px;
-    font-size:14px;padding:8px 22px;border-radius:40px;margin-bottom:22px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-  h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(72px,16vw,150px);letter-spacing:-4px;line-height:1;
-    text-shadow:0 10px 30px rgba(0,0,0,.25)}
-  .tag{font-size:clamp(20px,4.5vw,32px);font-weight:700;color:#ffd08a;margin:14px 0 8px}
-  .sub{font-size:clamp(15px,3.5vw,19px);opacity:.92;max-width:560px;line-height:1.6;margin:0 auto}
-  .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0}
-  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:10px 18px;font-size:16px;font-weight:700;backdrop-filter:blur(4px)}
-  .soon{font-size:clamp(22px,5vw,30px);font-weight:700;margin:8px 0 20px}
-  .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:16px;
-    box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .wa{background:#fff;color:#128c7e}
-  .ig{background:#f28c28;color:#fff}
-  footer{margin-top:44px;font-size:14px;opacity:.75}
-  @media (max-width:600px){.veg{font-size:30px;opacity:.45}}
+:root{
+  --g:#1e7a3c; --g2:#2f9e52; --gd:#0f4a24; --gl:#e8f5ec;
+  --o:#f28c28; --ol:#fff1e2; --cream:#fbf8f1; --ink:#1b2a1f; --mut:#5d6b61;
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins','Noto Sans Devanagari',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+.hi{font-family:'Noto Sans Devanagari','Poppins',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+section{padding:90px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);background:var(--gl);padding:6px 14px;border-radius:30px;margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
+.lead{color:var(--mut);font-size:17px;max-width:620px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:14px 26px;border-radius:14px;transition:.2s;cursor:pointer;border:0}
+.btn-p{background:var(--g);color:#fff;box-shadow:0 10px 24px rgba(30,122,60,.28)}
+.btn-p:hover{background:var(--gd);transform:translateY(-2px)}
+.btn-s{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn-s:hover{background:var(--gl)}
+.pill-soon{font-size:11px;background:var(--o);color:#fff;border-radius:20px;padding:2px 8px;font-weight:600}
+
+/* NAV */
+header{position:sticky;position:-webkit-sticky;top:0;z-index:50;background:rgba(251,248,241,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.05)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;color:var(--g);letter-spacing:-.5px}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--g2),var(--gd));display:grid;place-items:center;font-size:22px;box-shadow:0 6px 14px rgba(30,122,60,.3)}
+.links{display:flex;gap:28px;font-weight:500;font-size:15px;color:var(--mut)}
+.links a:hover{color:var(--g)}
+.nav-cta{padding:10px 18px;font-size:14px}
+@media(max-width:860px){.links{display:none}}
+
+/* HERO */
+.hero{padding:60px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#d7efdd 0%,rgba(215,239,221,0) 70%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.loc{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e9e4;padding:8px 16px;border-radius:40px;font-size:14px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.04);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px var(--ol);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(242,140,40,.12)}}
+.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin-bottom:10px}
+.hero h1 span{color:var(--g)}
+.hero .tag{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--o);margin-bottom:16px}
+.hero p{font-size:18px;color:var(--mut);max-width:520px;margin-bottom:28px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.stats{display:flex;gap:34px;flex-wrap:wrap}
+.stat b{display:block;font-size:24px;color:var(--g)}
+.stat span{font-size:13px;color:var(--mut)}
+
+.basket{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
+.basket .ring{position:absolute;inset:6%;border-radius:50%;background:linear-gradient(145deg,var(--g2),var(--gd));box-shadow:0 40px 80px rgba(15,74,36,.35),inset 0 -20px 50px rgba(0,0,0,.2)}
+.basket .ring::after{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(255,255,255,.25)}
+.basket .center-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff}
+.basket .center-txt b{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-2px;display:block;line-height:1}
+.basket .center-txt small{font-size:14px;opacity:.85;letter-spacing:3px;text-transform:uppercase}
+.fruit{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:clamp(28px,4vw,42px);box-shadow:0 14px 30px rgba(0,0,0,.15);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.f1{top:0;left:39%}.f2{top:20%;right:0;animation-delay:.6s}.f3{bottom:16%;right:2%;animation-delay:1.2s}
+.f4{bottom:0;left:39%;animation-delay:1.8s}.f5{bottom:16%;left:2%;animation-delay:2.4s}.f6{top:20%;left:0;animation-delay:3s}
+.tagcard{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px rgba(0,0,0,.12);font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.tc1{left:-8%;top:8%}.tc2{right:-4%;bottom:-2%}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.basket{margin:20px auto 0;max-width:360px}.tc1{left:0}.tc2{right:0}}
+
+/* PROMISE STRIP */
+.strip{background:var(--g);color:#fff;padding:22px 0}
+.strip-row{display:flex;justify-content:space-around;gap:18px;flex-wrap:wrap;font-weight:600}
+.strip-row div{display:flex;align-items:center;gap:10px}
+.strip-row i{font-style:normal;font-size:24px}
+
+/* CARDS */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:540px){.grid4{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:var(--r);padding:28px;border:1px solid #edf0ec;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(15,74,36,.1)}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--gl);margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card .hi{color:var(--o);font-weight:700;font-size:15px;margin-bottom:8px;display:block}
+.card p{color:var(--mut);font-size:15px}
+
+/* HOW */
+.how{background:#fff}
+.step{position:relative;padding:34px 28px 28px;border-radius:var(--r);background:var(--cream);border:1px solid #efeadf}
+.step .n{position:absolute;top:-18px;left:28px;width:42px;height:42px;border-radius:12px;background:var(--o);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 18px rgba(242,140,40,.35)}
+.step .em{font-size:40px;margin-bottom:8px;display:block}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:15px}
+
+/* CATEGORIES */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
+@media(max-width:960px){.cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,1fr)}}
+.cat{border-radius:var(--r);padding:26px 18px;text-align:center;transition:.25s}
+.cat:hover{transform:scale(1.04)}
+.cat .big{font-size:54px;display:block;margin-bottom:10px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.12))}
+.cat b{display:block;font-size:17px}
+.cat span{font-size:14px;color:var(--mut)}
+.c1{background:#e6f4ea}.c2{background:#fdeee0}.c3{background:#e2f2e0}.c4{background:#fff4d6}.c5{background:#efe9fb}
+
+/* JOURNEY */
+.journey{background:linear-gradient(160deg,var(--gd),var(--g));color:#fff;border-radius:34px;padding:60px 46px;position:relative;overflow:hidden}
+.journey::after{content:"🌾";position:absolute;right:-20px;bottom:-40px;font-size:220px;opacity:.07}
+.journey h2{color:#fff}.journey .lead{color:rgba(255,255,255,.8)}
+.journey .eyebrow{background:rgba(255,255,255,.14);color:#fff}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;position:relative}
+.tl::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 8px,transparent 8px 16px)}
+.tl-i{position:relative;text-align:center}
+.tl-i .c{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font-size:26px;margin:0 auto 14px;box-shadow:0 0 0 6px rgba(255,255,255,.15)}
+.tl-i small{display:inline-block;background:var(--o);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;margin-bottom:6px}
+.tl-i b{display:block;font-size:17px}
+.tl-i p{font-size:14px;opacity:.8}
+@media(max-width:760px){.tl{grid-template-columns:1fr 1fr;row-gap:30px}.tl::before{display:none}.journey{padding:44px 24px}}
+
+/* APP */
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:860px){.app-grid{grid-template-columns:1fr}}
+.feat{display:flex;gap:16px;margin-top:22px}
+.feat .k{flex:0 0 44px;height:44px;border-radius:12px;background:var(--ol);color:var(--o);font-weight:800;display:grid;place-items:center}
+.feat b{display:block;font-size:17px}
+.feat p{color:var(--mut);font-size:15px}
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.store{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:.9}
+.store i{font-style:normal;font-size:24px}
+.store small{display:block;font-size:10px;opacity:.7;line-height:1}
+.store b{font-size:15px;line-height:1.2}
+.phones{position:relative;height:560px;display:flex;justify-content:center}
+.phone{position:absolute;width:250px;height:510px;border-radius:40px;background:#111;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.25)}
+.phone .scr{width:100%;height:100%;border-radius:31px;background:var(--cream);overflow:hidden;position:relative}
+.ph1{left:calc(50% - 230px);top:40px;transform:rotate(-7deg)}
+.ph2{left:calc(50% - 50px);top:0;z-index:2}
+@media(max-width:560px){.ph1{display:none}.ph2{left:calc(50% - 125px)}}
+.notch{width:90px;height:20px;background:#111;border-radius:0 0 14px 14px;margin:0 auto}
+.s-head{padding:10px 16px 6px;font-size:11px;color:var(--mut)}
+.s-head b{display:block;font-size:16px;color:var(--ink)}
+.s-search{margin:6px 14px;background:#fff;border-radius:10px;padding:8px 12px;font-size:11px;color:#9aa59d;border:1px solid #eee}
+.s-banner{margin:10px 14px;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--gd));color:#fff;padding:14px;font-size:12px}
+.s-banner b{font-size:15px;display:block}
+.s-cats{display:flex;gap:8px;padding:4px 14px}
+.s-cats div{flex:1;background:#fff;border-radius:10px;text-align:center;padding:8px 0;font-size:20px;border:1px solid #eee}
+.s-cats small{display:block;font-size:8px;color:var(--mut)}
+.s-list{padding:8px 14px}
+.s-item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px;margin-bottom:8px;border:1px solid #eee;font-size:11px}
+.s-item .e{font-size:24px;width:38px;height:38px;border-radius:10px;background:var(--gl);display:grid;place-items:center}
+.s-item div{flex:1}.s-item b{display:block;font-size:12px}
+.s-item .add{background:var(--g);color:#fff;border-radius:8px;padding:4px 10px;font-weight:600}
+.s-cart{position:absolute;left:14px;right:14px;bottom:14px;background:var(--g);color:#fff;border-radius:14px;padding:12px 14px;font-size:12px;display:flex;justify-content:space-between;font-weight:600}
+.trk{padding:14px}
+.trk .t{display:flex;gap:10px;margin-bottom:14px;font-size:11px}
+.trk .t i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:12px;flex:0 0 26px}
+.trk .t.off i{background:#dde3de;color:#7a867d}
+.trk .t b{display:block;font-size:12px}
+
+/* COMMIT */
+.commit{background:#fff}
+.cm{display:flex;gap:18px;padding:26px;border-radius:var(--r);border:1px solid #edf0ec;background:var(--cream)}
+.cm .num{font-size:34px;font-weight:800;color:var(--o);line-height:1}
+.cm h3{font-size:18px;margin-bottom:4px}
+.cm p{color:var(--mut);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* TEAM */
+.team .card{text-align:center}
+.av{width:86px;height:86px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g2),var(--gd));box-shadow:0 0 0 6px var(--gl)}
+.av.o{background:linear-gradient(135deg,#f6a54d,#d9701a);box-shadow:0 0 0 6px var(--ol)}
+.role{display:inline-block;font-size:13px;font-weight:600;color:var(--g);background:var(--gl);border-radius:20px;padding:3px 12px;margin-top:4px}
+
+/* FAQ */
+.faq{max-width:820px;margin:40px auto 0}
+details{background:#fff;border:1px solid #edf0ec;border-radius:16px;padding:20px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--g);line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--o),#e06b12);color:#fff;border-radius:34px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.cta h2{color:#fff}
+.cta p{opacity:.92;font-size:18px;margin-bottom:26px}
+.cta .em{font-size:40px;letter-spacing:10px;margin-bottom:10px}
+.cta .btn{background:#fff;color:var(--o)}
+
+/* FOOTER */
+footer{background:var(--gd);color:rgba(255,255,255,.78);padding:60px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer li{list-style:none;font-size:14px;margin-bottom:8px}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+/* MOBILE MENU */
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid #e3e9e4;background:#fff;font-size:22px;cursor:pointer;align-items:center;justify-content:center}
+.mnav{display:none}
+@media(max-width:860px){
+  .burger{display:inline-flex}
+  .nav-cta{display:none}
+  .mnav.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid #eee;box-shadow:0 20px 30px rgba(0,0,0,.08);padding:8px 22px 18px}
+  .mnav a{padding:14px 0;border-bottom:1px solid #f1f1f1;font-weight:500}
+  .mnav a:last-child{border:0;margin-top:10px;justify-content:center}
+}
+/* MOBILE TUNING */
+@media(max-width:600px){
+  section{padding:56px 0}
+  .wrap{padding:0 18px}
+  h2{font-size:28px}
+  .lead{font-size:15px}
+  .hero{padding:28px 0 56px}
+  .hero h1{font-size:36px;letter-spacing:-1px}
+  .hero h1 br{display:none}
+  .hero p{font-size:16px}
+  .hero-btns .btn{flex:1 1 100%;justify-content:center}
+  .stats{gap:18px;justify-content:space-between}
+  .stat b{font-size:19px}
+  .basket{max-width:300px}
+  .tagcard{font-size:11px;padding:8px 10px}
+  .tc1{top:-4%;left:-2%}.tc2{right:-2%;bottom:-4%}
+  .strip-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+  .card,.step,.cm{padding:22px}
+  .grid4,.grid3,.grid2,.cats{margin-top:30px;gap:14px}
+  .cat{padding:20px 12px}.cat .big{font-size:42px}
+  .journey{border-radius:24px;padding:36px 20px}
+  .tl{grid-template-columns:1fr;row-gap:22px;text-align:left}
+  .tl-i{display:grid;grid-template-columns:56px 1fr;column-gap:14px;text-align:left;align-items:center}
+  .tl-i .c{margin:0;grid-row:span 3}
+  .tl-i small{justify-self:start}
+  .phones{height:500px}
+  .phone{transform:scale(.92);transform-origin:top center}
+  .stores .store{flex:1;padding:10px 12px}.store b{font-size:14px;white-space:nowrap}.store small{white-space:nowrap}
+  .cta{border-radius:24px;padding:40px 20px}
+  .cta .em{font-size:30px;letter-spacing:6px}
+  .cta .btn{width:100%;justify-content:center}
+  details{padding:16px 18px}summary{font-size:15px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:24px}
+  .fgrid>div:first-child{grid-column:1/-1}
+  .copy{justify-content:center;text-align:center}
+}
+@media(max-width:380px){.hero h1{font-size:32px}.cats{grid-template-columns:1fr 1fr}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-  <span class="veg" style="left:6%;top:12%">🥕</span>
-  <span class="veg" style="right:7%;top:14%;animation-delay:1s">🍅</span>
-  <span class="veg" style="left:9%;bottom:16%;animation-delay:2s">🥦</span>
-  <span class="veg" style="right:9%;bottom:18%;animation-delay:3s">🍎</span>
-  <span class="veg" style="left:46%;top:4%;font-size:40px;animation-delay:1.5s">🍌</span>
 
-  <div class="badge">COMING SOON</div>
-  <h1>Fabji</h1>
-  <div class="tag">खेत से सीधा, आपके घर तक</div>
-  <p class="sub">ताज़े फल और सब्ज़ियाँ — सही दाम, पूरा वज़न और घर तक डिलीवरी।<br>Farm-fresh fruits &amp; vegetables, launching soon in Ahmedabad.</p>
-
-  <div class="chips">
-    <span class="chip">🌾 खेत से ताज़ा</span>
-    <span class="chip">💰 सही दाम</span>
-    <span class="chip">⚖️ पूरा वज़न</span>
-    <span class="chip">🛵 होम डिलीवरी</span>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo"><span class="logo-mark">🥬</span>Fabji</a>
+      <div class="links">
+        <a href="#why">Why Fabji</a>
+        <a href="#how">How it works</a>
+        <a href="#shop">Categories</a>
+        <a href="#app">App</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="#app" class="btn btn-p nav-cta">Get the App</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('open')">☰</button>
+    </nav>
+    <div class="mnav" id="mnav" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <a href="#why">Why Fabji</a><a href="#how">How it works</a><a href="#shop">Categories</a><a href="#app">App</a><a href="#team">Team</a><a href="#faq">FAQ</a>
+      <a href="#app" class="btn btn-p">📱 Get the App</a>
+    </div>
   </div>
+</header>
 
-  <div class="soon">🚀 जल्द आ रहा है — अहमदाबाद में!</div>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="loc"><span class="dot"></span> Launching soon in Ahmedabad</div>
+      <h1>Fresh from the farm, <br><span>straight to your door.</span></h1>
+      <div class="tag hi">खेत से सीधा, आपके घर तक</div>
+      <p>Fabji brings you handpicked fruits and vegetables every morning — at fair prices, with full weight, delivered to your home.</p>
+      <div class="hero-btns">
+        <a href="#app" class="btn btn-p">📱 App coming soon</a>
+        <a href="#how" class="btn btn-s">See how it works →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Morning</b><span>delivery slot</span></div>
+        <div class="stat"><b>100%</b><span>full weight</span></div>
+        <div class="stat"><b>Fair</b><span>daily prices</span></div>
+      </div>
+    </div>
+    <div class="basket">
+      <div class="ring"></div>
+      <div class="center-txt"><div><b>Fabji</b><small>Fresh · Daily</small></div></div>
+      <div class="fruit f1">🍅</div><div class="fruit f2">🥕</div><div class="fruit f3">🍎</div>
+      <div class="fruit f4">🥦</div><div class="fruit f5">🍌</div><div class="fruit f6">🥬</div>
+      <div class="tagcard tc1">🌾 Picked this morning</div>
+      <div class="tagcard tc2">🛵 At your door by 9 AM</div>
+    </div>
+  </div>
+</section>
 
-  <footer>© 2026 Fabji · fabji.in</footer>
+<div class="strip">
+  <div class="wrap strip-row hi">
+    <div><i>🌾</i> खेत से ताज़ा</div>
+    <div><i>💰</i> सही दाम</div>
+    <div><i>⚖️</i> पूरा वज़न</div>
+    <div><i>🛵</i> होम डिलीवरी</div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap center">
+    <span class="eyebrow">Why Fabji</span>
+    <h2>Good food starts with honest sabzi</h2>
+    <p class="lead">We started Fabji because every family deserves fresh produce without the haggling, the short weights or the guesswork.</p>
+    <div class="grid4" style="text-align:left">
+      <div class="card reveal"><div class="ic">🌾</div><h3>Farm fresh</h3><span class="hi">खेत से ताज़ा</span><p>Sourced from farms and mandis every morning — never kept in storage for days.</p></div>
+      <div class="card reveal"><div class="ic">💰</div><h3>Fair price</h3><span class="hi">सही दाम</span><p>Clear daily rates shown upfront. No hidden charges, no bargaining needed.</p></div>
+      <div class="card reveal"><div class="ic">⚖️</div><h3>Full weight</h3><span class="hi">पूरा वज़न</span><p>Every order is weighed on calibrated scales. You get exactly what you pay for.</p></div>
+      <div class="card reveal"><div class="ic">🛵</div><h3>Home delivery</h3><span class="hi">होम डिलीवरी</span><p>Order tonight, receive tomorrow morning — right at your doorstep.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="how">
+  <div class="wrap center">
+    <span class="eyebrow">How it works</span>
+    <h2>Fresh produce in 3 easy steps</h2>
+    <p class="lead">Simple ordering, careful packing and an on-time morning delivery.</p>
+    <div class="grid3" style="text-align:left">
+      <div class="step reveal"><div class="n">1</div><span class="em">📱</span><h3>Choose your items</h3><p>Browse fruits, vegetables and greens with today's prices, and add them to your basket.</p></div>
+      <div class="step reveal"><div class="n">2</div><span class="em">🧺</span><h3>We pick & pack</h3><p>Our team picks fresh stock, checks quality, weighs every item and packs it with care.</p></div>
+      <div class="step reveal"><div class="n">3</div><span class="em">🏡</span><h3>Morning delivery</h3><p>Your order arrives early in the morning, ready for the day's cooking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="shop">
+  <div class="wrap center">
+    <span class="eyebrow">Shop by category</span>
+    <h2>Everything for your kitchen</h2>
+    <p class="lead">From daily sabzi to seasonal favourites.</p>
+    <div class="cats">
+      <div class="cat c1 reveal"><span class="big">🥔</span><b>Vegetables</b><span class="hi">सब्ज़ियाँ</span></div>
+      <div class="cat c2 reveal"><span class="big">🍊</span><b>Fruits</b><span class="hi">फल</span></div>
+      <div class="cat c3 reveal"><span class="big">🥬</span><b>Leafy Greens</b><span class="hi">हरी पत्तेदार</span></div>
+      <div class="cat c4 reveal"><span class="big">🥭</span><b>Seasonal</b><span class="hi">मौसमी</span></div>
+      <div class="cat c5 reveal"><span class="big">🧄</span><b>Daily Essentials</b><span class="hi">अदरक, लहसुन, नींबू</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="journey">
+      <span class="eyebrow">Farm to home</span>
+      <h2>The journey of your sabzi</h2>
+      <p class="lead">We buy what you order, so produce reaches you fresh, not after days in a warehouse.</p>
+      <div class="tl">
+        <div class="tl-i"><div class="c">🛒</div><small>Evening</small><b>You order</b><p>Place your order on the app</p></div>
+        <div class="tl-i"><div class="c">🌾</div><small>Early morning</small><b>We source</b><p>Fresh pick from farms & mandi</p></div>
+        <div class="tl-i"><div class="c">✅</div><small>Morning</small><b>Quality check</b><p>Sorted, weighed & packed</p></div>
+        <div class="tl-i"><div class="c">🏡</div><small>By 9 AM</small><b>Delivered</b><p>Fresh at your doorstep</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" style="padding-top:20px">
+  <div class="wrap app-grid">
+    <div>
+      <span class="eyebrow">The Fabji App</span>
+      <h2>Your daily sabzi, just a tap away</h2>
+      <p class="lead">We're building a simple app to make ordering fresh produce effortless for every family.</p>
+      <div class="feat"><div class="k">01</div><div><b>Easy browsing</b><p>Find items by category with clear photos and daily prices.</p></div></div>
+      <div class="feat"><div class="k">02</div><div><b>Saved addresses</b><p>Order for home, office or your parents in a couple of taps.</p></div></div>
+      <div class="feat"><div class="k">03</div><div><b>Transparent bill</b><p>See item-wise weight and price before you pay.</p></div></div>
+      <div class="feat"><div class="k">04</div><div><b>Live tracking</b><p>Know exactly when your order will reach you.</p></div></div>
+      <div class="stores">
+        <div class="store"><i>▶</i><div><small>Coming soon on</small><b>Google Play</b></div></div>
+        <div class="store"><i>🍏</i><div><small>Coming soon on</small><b>App Store</b></div></div>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone ph1"><div class="scr">
+        <div class="notch"></div>
+        <div class="s-head">Order #FJ1024<b>Track your order</b></div>
+        <div class="trk">
+          <div class="t"><i>✓</i><div><b>Order placed</b>9:42 PM</div></div>
+          <div class="t"><i>✓</i><div><b>Sourced fresh</b>5:30 AM</div></div>
+          <div class="t"><i>✓</i><div><b>Packed & weighed</b>7:10 AM</div></div>
+          <div class="t"><i>🛵</i><div><b>Out for delivery</b>Arriving by 8:45 AM</div></div>
+          <div class="t off"><i>4</i><div><b>Delivered</b>—</div></div>
+        </div>
+        <div class="s-banner" style="margin-top:20px"><b>🧾 Total: ₹286</b>6 items · full weight</div>
+      </div></div>
+      <div class="phone ph2"><div class="scr">
+        <div class="notch"></div>
+        <div class="s-head">📍 Home, Ahmedabad<b>Namaste! 👋</b></div>
+        <div class="s-search">🔍 Search tomatoes, onions…</div>
+        <div class="s-banner"><b>Fresh this morning 🌾</b>Delivered tomorrow by 9 AM</div>
+        <div class="s-cats"><div>🥔<small>Veg</small></div><div>🍎<small>Fruits</small></div><div>🥬<small>Greens</small></div><div>🥭<small>Season</small></div></div>
+        <div class="s-list">
+          <div class="s-item"><span class="e">🍅</span><div><b>Tomato</b>1 kg · ₹32</div><span class="add">ADD</span></div>
+          <div class="s-item"><span class="e">🧅</span><div><b>Onion</b>1 kg · ₹38</div><span class="add">ADD</span></div>
+          <div class="s-item"><span class="e">🥔</span><div><b>Potato</b>1 kg · ₹28</div><span class="add">ADD</span></div>
+        </div>
+        <div class="s-cart"><span>🧺 3 items</span><span>View basket →</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITMENTS -->
+<section class="commit">
+  <div class="wrap center">
+    <span class="eyebrow">Our promise</span>
+    <h2>What we commit to, every single day</h2>
+    <div class="grid2" style="text-align:left">
+      <div class="cm reveal"><div class="num">01</div><div><h3>Freshness first</h3><p>We source against orders, so nothing sits around. If it isn't fresh, it doesn't go out.</p></div></div>
+      <div class="cm reveal"><div class="num">02</div><div><h3>Honest weight & price</h3><p>Calibrated scales and clear rates — what you see on the bill is what you get in the bag.</p></div></div>
+      <div class="cm reveal"><div class="num">03</div><div><h3>Easy replacements</h3><p>Not happy with an item? Tell us and we'll replace or refund it — no long arguments.</p></div></div>
+      <div class="cm reveal"><div class="num">04</div><div><h3>Supporting local farmers</h3><p>We work closely with growers and mandis around Ahmedabad so more value reaches farmers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="team">
+  <div class="wrap center">
+    <span class="eyebrow">The people behind Fabji</span>
+    <h2>Meet our founding team</h2>
+    <p class="lead">Three friends from Ahmedabad on a mission to make fresh, honest produce part of every home.</p>
+    <div class="grid3">
+      <div class="card reveal"><div class="av">KJ</div><h3>Kundan Kumar Jha</h3></div>
+      <div class="card reveal"><div class="av o">SP</div><h3>Sandip Parmar</h3></div>
+      <div class="card reveal"><div class="av">HM</div><h3>Helin Manek</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap center">
+    <span class="eyebrow">FAQ</span>
+    <h2>Questions? We've got answers</h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>When is Fabji launching?</summary><p>We're launching soon in Ahmedabad, starting with selected areas and expanding across the city step by step.</p></details>
+      <details><summary>Which areas will you deliver to?</summary><p>We'll begin with a few neighbourhoods in Ahmedabad. Once the app is live, you'll be able to check your area by entering your address.</p></details>
+      <details><summary>When will my order be delivered?</summary><p>Orders placed in the evening are delivered the next morning, so your produce is as fresh as possible.</p></details>
+      <details><summary>What if an item isn't fresh?</summary><p>Just let us know at delivery or through the app. We'll replace it or refund you.</p></details>
+      <details><summary>How will I pay?</summary><p>We plan to support UPI, cards and cash on delivery.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div class="em">🍅🥕🥦🍎</div>
+      <h2>Make room for fresh in your kitchen</h2>
+      <p class="hi">जल्द आ रहा है — अहमदाबाद में! Fabji is coming to your neighbourhood soon.</p>
+      <a href="#app" class="btn">📱 App coming soon</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark">🥬</span>Fabji</a>
+        <p style="margin-top:14px;font-size:14px;max-width:300px">Farm-fresh fruits & vegetables at fair prices, full weight and home delivery in Ahmedabad.</p>
+        <p class="hi" style="margin-top:10px;color:#ffd08a;font-weight:700">खेत से सीधा, आपके घर तक</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#why">Why Fabji</a></li><li><a href="#team">Our team</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Vegetables</a></li><li><a href="#shop">Fruits</a></li><li><a href="#shop">Leafy greens</a></li><li><a href="#shop">Seasonal</a></li></ul></div>
+      <div><h4>App</h4><ul><li><a href="#app">Features</a></li><li><a href="#how">How it works</a></li><li>Android — soon</li><li>iOS — soon</li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Fabji · fabji.in</span><span>Made with 💚 in Ahmedabad</span></div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
